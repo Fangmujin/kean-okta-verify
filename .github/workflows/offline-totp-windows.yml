@@ -1,0 +1,25 @@
+name: Build Kean TOTP Offline
+on:
+  push:
+    branches: [codex/offline-totp-windows]
+    paths:
+      - 'offline/**'
+      - '.github/workflows/offline-totp-windows.yml'
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build, verify, and package
+        shell: powershell
+        run: ./offline/build.ps1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: KeanTOTP-Offline-Windows
+          path: artifacts/KeanTOTP-Offline-Windows/*
+          if-no-files-found: error
